@@ -1,0 +1,58 @@
+## Task: Extract Architectural Parameters from RISC-V Specification Text
+
+### Source Text (from {SECTION_REFERENCE}):
+"""
+{SPEC_SNIPPET}
+"""
+
+### Instructions — Follow these steps IN ORDER:
+
+**Step 1 — Signal Word Scan:**
+Read the text carefully. List EVERY sentence that contains one or more of
+these signal words/phrases:
+- may, might, should
+- optional, optionally
+- implementation defined, implementation specific, implementation-specific
+- configurable, programmable
+- up to, at least, no greater than
+
+For each sentence found, quote it VERBATIM and underline the signal word.
+
+If NO sentences contain signal words, state: "No signal words found.
+No parameters to extract." and STOP here.
+
+**Step 2 — Parameter Identification:**
+For each flagged sentence from Step 1, answer these questions:
+a) Is this describing an IMPLEMENTATION CHOICE that a hardware designer makes?
+   Or is it merely describing a fixed convention/standard behavior?
+b) What exactly is the configurable element? (a size? a behavior? a feature?)
+c) What type of value does it take? (boolean on/off, numeric range, enum of options)
+d) What constraints does the text impose? (must be power-of-two, must be uniform, etc.)
+e) Which RISC-V extension is this associated with?
+
+If a flagged sentence does NOT describe an implementation choice, mark it as
+"FALSE POSITIVE — reason: <explanation>" and exclude it.
+
+**Step 3 — YAML Extraction:**
+For each CONFIRMED parameter from Step 2, produce a complete YAML document
+following the schema in your system instructions.
+
+Include a source citation comment above each parameter:
+# Source: "<exact quote from spec>"
+
+Separate multiple parameters with ---
+
+**Step 4 — Self-Verification:**
+Review each extracted parameter and verify:
+- [ ] Does the `name` accurately and uniquely describe the parameter?
+- [ ] Is the `type` in `schema` correct (boolean/integer/string)?
+- [ ] Are constraints (enum, min, max) faithfully captured from the source?
+- [ ] Is the `definedBy` extension correct and specific?
+- [ ] Is the `description` faithful to the source text without embellishment?
+- [ ] Could this parameter plausibly exist in a real hardware implementation?
+
+Flag ANY uncertainties with: # UNCERTAIN: <reason>
+
+### Output:
+Provide ONLY the final verified YAML documents (separated by ---).
+Include the Step 1-4 reasoning BEFORE the YAML output so the process is auditable.

@@ -1,0 +1,49 @@
+# Source: "The capacity and organization of a cache and the size of a cache block are both implementation-specific, and the execution environment provides software a means to discover information about the caches and cache blocks in a system."
+$schema: param_schema.json#
+kind: parameter
+name: CACHE_CAPACITY
+long_name: Cache Capacity
+description: |
+  The capacity of a cache is implementation-specific.
+  The execution environment provides software a means to discover this information.
+schema:
+  type: integer
+  minimum: 0
+definedBy:
+  extension:
+    name: Zicbom
+---
+# Source: "The capacity and organization of a cache and the size of a cache block are both implementation-specific, and the execution environment provides software a means to discover information about the caches and cache blocks in a system."
+$schema: param_schema.json#
+kind: parameter
+name: CACHE_ORGANIZATION
+long_name: Cache Organization
+description: |
+  The organization of a cache is implementation-specific.
+  The execution environment provides software a means to discover this information.
+schema:
+  type: string
+definedBy:
+  extension:
+    name: Zicbom
+---
+# Source: "Caches organize copies of data into cache blocks, each of which represents a contiguous, naturally aligned power-of-two (or NAPOT) range of memory locations."
+# Source: "The capacity and organization of a cache and the size of a cache block are both implementation-specific, and the execution environment provides software a means to discover information about the caches and cache blocks in a system."
+# Source: "In the initial set of CMO extensions, the size of a cache block shall be uniform throughout the system."
+$schema: param_schema.json#
+kind: parameter
+name: CACHE_BLOCK_SIZE
+long_name: Cache Block Size
+description: |
+  The size of a cache block is implementation-specific.
+  A cache block represents a contiguous, naturally aligned power-of-two (or NAPOT)
+  range of memory locations.
+  In the initial set of CMO extensions, the size of a cache block shall be uniform
+  throughout the system.
+  The execution environment provides software a means to discover this information.
+schema:
+  type: integer
+  minimum: 1
+definedBy:
+  extension:
+    name: Zicbom

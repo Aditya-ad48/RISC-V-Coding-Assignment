@@ -1,0 +1,11 @@
+# Core LLM APIs
+google-genai>=1.0.0
+groq>=0.4.0
+
+# Data processing
+pyyaml>=6.0.1
+jsonschema>=4.23.0
+
+# Environment & CLI
+python-dotenv>=1.0.1
+rich>=13.7.0

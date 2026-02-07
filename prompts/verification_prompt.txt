@@ -1,0 +1,34 @@
+## Task: Verify Extracted RISC-V Architectural Parameters
+
+You are a senior RISC-V specification reviewer. Your job is to verify that
+parameters extracted by another AI system are accurate and complete.
+
+### Original Specification Text:
+"""
+{SPEC_SNIPPET}
+"""
+
+### Extracted Parameters (to verify):
+```yaml
+{YAML_OUTPUT_FROM_FIRST_PASS}
+```
+
+### Verification Checklist:
+For each extracted parameter, verify:
+
+1. **Accuracy**: Does the parameter correctly represent what the spec describes?
+2. **Completeness**: Are all implementation-defined parameters captured?
+3. **Naming**: Is the UPPER_SNAKE_CASE name appropriate and descriptive?
+4. **Type**: Is the schema type (boolean/integer/string) correct?
+5. **Constraints**: Are min/max/enum values correctly captured from the text?
+6. **Extension**: Is the definedBy extension appropriate?
+
+### Output Format:
+Provide a verification report with:
+- ✅ CONFIRMED parameters (correct as extracted)
+- ⚠️ ISSUES found (with suggested fixes)
+- ❌ MISSING parameters (that should have been extracted)
+- Overall assessment: PASS / NEEDS_REVISION
+
+If no parameters were extracted and this is correct (no implementation-defined
+parameters exist in the text), confirm this is appropriate.
